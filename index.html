@@ -76,8 +76,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .stages li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;opacity:.45;transition:opacity .3s,background .3s,color .3s}
 .stages li.on{opacity:1;background:var(--fink);color:var(--field)}
 .cap{font-size:13px;margin-top:12px;opacity:.8;text-align:center}
-.replay{margin-top:6px;background:none;border:0;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
-.demo:not(.anim)~.replay{display:none}
 
 section{padding:72px 0;border-top:1px solid var(--line)}
 .soft{color:var(--soft)}
@@ -220,7 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .promise .seal{position:relative}
 .dial{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg)}
 .dial circle{fill:none;stroke:var(--fink);stroke-width:3;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:0;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)}
-.js .promise .w:not(.played) .dial circle{stroke-dashoffset:226}
+.js .promise .w:not(.played) .dial circle{stroke-dashoffset:226;transition-duration:.6s}
 .mathw{margin-top:20px;border-radius:22px;background:var(--panel);color:var(--ink);padding:24px}
 .mathw h3{margin-bottom:14px}
 .mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -229,9 +227,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .mc b{display:block;white-space:nowrap;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,6.8vw,52px);line-height:1.1;letter-spacing:-.02em}
 .mc small{display:block;font-size:13.5px;color:var(--soft)}
 .mlab{font-size:14px;font-weight:600;margin:18px 0 8px}
-.bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;border:2px solid var(--ink);border-radius:14px;padding:5px}
-.bar i{font-style:normal;text-align:center;font-weight:600;font-size:14px;padding:10px 0;border-radius:9px;background:#d3f9e2;color:#0c0c0c;transform-origin:left center}
-.bar i:nth-child(even){background:var(--mint)}
+/* phone demo header: one row, left-aligned like a real messages app */
+.screen{text-align:left}
+.bar>span{min-width:0}
+.bar b,.bar small{white-space:nowrap}
+.mbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;border:2px solid var(--ink);border-radius:14px;padding:5px}
+.mbar i{font-style:normal;text-align:center;font-weight:600;font-size:14px;padding:10px 0;border-radius:9px;background:#d3f9e2;color:#0c0c0c;transform-origin:left center}
+.mbar i:nth-child(even){background:var(--mint)}
 .mres{margin:14px 0 0;font-weight:600}
 .mres span{font-weight:400;color:var(--soft)}
 
@@ -247,8 +249,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .mcards{gap:8px}
   .mc{padding:12px}
   .mc small{font-size:12.5px}
-  .bar{gap:3px;padding:4px}
-  .bar i{font-size:13px}
+  .mbar{gap:3px;padding:4px}
+  .mbar i{font-size:13px}
   .field{padding:36px 16px}
   .phone{width:min(330px,100%)}
   .cal,.rep{padding:6px 10px}
@@ -339,7 +341,6 @@ footer .wrap{justify-content:center;text-align:center}
       <li data-stage="6">Booked</li>
     </ul>
     <p class="cap">Example conversation. Names, company and times are made up.</p>
-    <button class="replay" type="button" id="replay">Play it again</button>
   </div>
 </header>
 
@@ -350,7 +351,7 @@ footer .wrap{justify-content:center;text-align:center}
       <h2>Your best next customers are already on your list</h2>
       <p class="soft">Most HVAC companies spend money every month on new leads. Meanwhile, the people who already asked for a quote sit in a spreadsheet and never hear from you again. Most of them didn't say no. They just never got a second message.</p>
     </div>
-    <figure class="sheetw w" data-times="700,2100,3500" role="img" aria-label="Example: a list of 500 old leads that never got a follow-up. All 500 get a text, 3 reply, and 2 book appointments.">
+    <figure class="sheetw w" data-times="1200,3700,6200" role="img" aria-label="Example: a list of 500 old leads that never got a follow-up. All 500 get a text, 3 reply, and 2 book appointments.">
       <div class="chip" aria-hidden="true"><span data-off="1">500 old leads. 0 follow-ups.</span><span data-at="1" data-off="2">All 500 texted</span><span data-at="2" data-off="3">3 replied so far</span><span data-at="3">2 booked this week</span></div>
       <div class="sheet" aria-hidden="true">
         <div class="r h"><span>Name</span><span>Last contact</span><span>Status</span></div>
@@ -371,20 +372,20 @@ footer .wrap{justify-content:center;text-align:center}
   <div class="wrap">
     <h2>How it works</h2>
     <p class="soft">Three steps. You keep running jobs while your old list does the work.</p>
-    <div class="steps w" data-times="400,1300,2200">
+    <div class="steps w" data-times="800,2800,4800">
       <div class="step"><span class="ring" data-at="1" data-fx="fade" aria-hidden="true"></span><span class="done" data-at="1" data-fx="pop" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="num">1</div><h3>Send me your old list</h3><p>Export your old quotes and past customers from your CRM or a spreadsheet. I clean it up and remove anyone who shouldn't be texted.</p></div>
       <div class="step"><span class="ring" data-at="2" data-fx="fade" aria-hidden="true"></span><span class="done" data-at="2" data-fx="pop" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="num">2</div><h3>AI texts them for you</h3><p>Friendly texts go out in your business name with an offer you pick. The AI answers questions, and anyone who wants a person goes straight to you.</p></div>
       <div class="step"><span class="ring" data-at="3" data-fx="fade" aria-hidden="true"></span><span class="done" data-at="3" data-fx="pop" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="num">3</div><h3>Appointments hit your calendar</h3><p>People who want to book get a confirmed time on your calendar. At day 14 you get a report of what was sent, who replied and what got booked.</p></div>
     </div>
     <div class="see">
-      <figure class="w" data-times="900,2000" role="img" aria-label="Example: a work week on your calendar. A furnace check is booked for Thursday, then an AC tune-up on Tuesday and a furnace quote on Friday get added.">
+      <figure class="w" data-times="1400,3800" role="img" aria-label="Example: a work week on your calendar. A furnace check is booked for Thursday, then an AC tune-up on Tuesday and a furnace quote on Friday get added.">
         <h3>New appointments, no extra work</h3>
         <p class="sub">Booked times show up on your calendar.</p>
         <div class="chip" aria-hidden="true"><span data-off="1">1 booked this week</span><span data-at="1" data-off="2">2 booked this week</span><span data-at="2">3 booked this week</span></div>
         <div class="cal" aria-hidden="true"><div class="d"><b>Mon</b><span class=none>&nbsp;</span></div><div class="d"><b>Tue</b><div class="appt" data-at="1"><span><strong>9:00 AM</strong> · AC tune-up · Dana K.</span><em class="new">New</em></div></div><div class="d"><b>Wed</b><span class=none>&nbsp;</span></div><div class="d"><b>Thu</b><div class="appt"><span><strong>2:00 PM</strong> · Furnace check · Mike R.</span></div></div><div class="d"><b>Fri</b><div class="appt" data-at="2"><span><strong>11:00 AM</strong> · Furnace quote · Lisa P.</span><em class="new">New</em></div></div></div>
         <figcaption class="figcap">Example week. Names are made up.</figcaption>
       </figure>
-      <figure class="w" data-times="300,1700,1950,2200,2450" role="img" aria-label="Example day 14 report: 500 texted, 62 replied, 9 booked, with the booked appointments listed.">
+      <figure class="w" data-times="700,2800,3200,3600,4000" role="img" aria-label="Example day 14 report: 500 texted, 62 replied, 9 booked, with the booked appointments listed.">
         <h3>You see every text and every booking</h3>
         <p class="sub">At day 14 you get a plain report.</p>
         <div class="rep" aria-hidden="true">
@@ -433,20 +434,20 @@ footer .wrap{justify-content:center;text-align:center}
       </div>
     </div>
     <div class="promise">
-      <div class="w" data-times="200"><div class="seal" aria-hidden="true">30<br><small style="font-size:11px;font-weight:600">DAYS</small><svg class="dial" viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="36"/></svg></div></div>
+      <div class="w" data-times="500"><div class="seal" aria-hidden="true">30<br><small style="font-size:11px;font-weight:600">DAYS</small><svg class="dial" viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="36"/></svg></div></div>
       <div>
         <h3>My 30-day promise</h3>
         <p>If the AI doesn't book a single appointment in your first 30 days, I refund your $297 setup fee. You don't have to argue for it. Just ask.</p>
       </div>
     </div>
-    <div class="mathw w" data-times="500,700,900,1100,1300,1500,1700,2200">
+    <div class="mathw w" data-times="700,1150,1600,2050,2500,2950,3400,4300">
       <h3>One furnace job covers it about 7 times</h3>
       <div class="mcards">
         <div class="mc"><small>Your first booked job costs</small><b>$422</b><small>$297 setup + $125 booking</small></div>
         <div class="mc dk"><small>One furnace job</small><b>$3,000</b><small>Example average job</small></div>
       </div>
       <p class="mlab">How many times $422 fits into $3,000</p>
-      <div class="bar" aria-hidden="true"><i data-at="1" data-fx="grow">x1</i><i data-at="2" data-fx="grow">x2</i><i data-at="3" data-fx="grow">x3</i><i data-at="4" data-fx="grow">x4</i><i data-at="5" data-fx="grow">x5</i><i data-at="6" data-fx="grow">x6</i><i data-at="7" data-fx="grow">x7</i></div>
+      <div class="mbar" aria-hidden="true"><i data-at="1" data-fx="grow">x1</i><i data-at="2" data-fx="grow">x2</i><i data-at="3" data-fx="grow">x3</i><i data-at="4" data-fx="grow">x4</i><i data-at="5" data-fx="grow">x5</i><i data-at="6" data-fx="grow">x6</i><i data-at="7" data-fx="grow">x7</i></div>
       <p class="mres" data-at="8">7 x $422 = $2,954. <span>So if your average job is $3,000, one booked appointment that turns into a sale covers the $297 setup and its $125 booking fee about 7 times over.</span></p>
     </div>
   </div>
@@ -465,7 +466,7 @@ footer .wrap{justify-content:center;text-align:center}
     </div>
     <div class="fit">
       <h2>Texting done the right way</h2>
-      <div class="w" data-times="600,1400">
+      <div class="w" data-times="1200,3400">
         <p class="bub">Hi Mike, it's <mark><span class="hb" data-at="1" data-fx="fade"></span>Valley Heating</mark>. We quoted you a new furnace back in April. How's the old one holding up this winter? <mark><span class="hb" data-at="2" data-fx="fade"></span>Reply STOP to opt out.</mark></p>
         <p class="bubcap">Every first text names your business and says how to opt out. Example text.</p>
       </div>
@@ -557,7 +558,6 @@ footer .wrap{justify-content:center;text-align:center}
 
   /* ---------- Hero texting demo ---------- */
   const demo = document.getElementById('demo');
-  const replay = document.getElementById('replay');
   const stages = document.querySelectorAll('.stages li');
   const setStage = n => stages.forEach(s => s.classList.toggle('on', +s.dataset.stage <= n));
   if (!demo || reduce) {
@@ -566,7 +566,9 @@ footer .wrap{justify-content:center;text-align:center}
     const thread = demo.querySelector('.thread');
     const tin = demo.querySelector('.tin');
     const items = [].slice.call(tin.querySelectorAll('[data-step]'));
-    const plan = [{d:600},{d:900,t:'ai'},{d:1500,t:'lead'},{d:1700,t:'ai'},{d:1300,t:'lead'},{d:1200,t:'ai'},{d:700}];
+    const who = [null,'ai','lead','ai','lead','ai',null];
+    // time to read the message before the next one shows: about 230 ms a word, 2.2 to 5.2 s
+    const readMs = el => el ? Math.min(5200, Math.max(2200, 1200 + el.textContent.trim().split(/\s+/).length * 230)) : 800;
     const typing = document.createElement('div');
     typing.className = 'typing ai';
     typing.innerHTML = '<i></i><i></i><i></i>';
@@ -587,20 +589,24 @@ footer .wrap{justify-content:center;text-align:center}
     const reset = () => {
       clear(); last = null;
       items.forEach(el => el.classList.remove('on'));
-      tin.style.transition = 'none'; tin.style.transform = 'translateY(0)';
+      tin.style.transition = 'none'; tin.style.transform = 'translateY(0)'; tin.style.opacity = '1';
       void tin.offsetHeight; tin.style.transition = '';
       setStage(0);
     };
     const show = i => {
-      if (i >= items.length) { later(run, 5200); return; }
-      const p = plan[i] || {d:900};
-      if (p.t) {
+      if (i >= items.length) {
+        later(() => { tin.style.opacity = '0'; }, 6000);
+        later(run, 6600);
+        return;
+      }
+      const t = who[i], wait = readMs(items[i - 1]);
+      if (t) {
         later(() => {
-          typing.className = 'typing ' + (p.t === 'lead' ? 'lead' : 'ai');
+          typing.className = 'typing ' + t;
           const top = fit(last, 46);
           typing.style.top = top + 'px';
           requestAnimationFrame(() => typing.classList.add('show'));
-        }, 250);
+        }, wait);
       }
       later(() => {
         typing.classList.remove('show');
@@ -609,10 +615,9 @@ footer .wrap{justify-content:center;text-align:center}
         fit(last, 0);
         setStage(+items[i].dataset.step);
         show(i + 1);
-      }, p.d + (p.t ? 900 : 0));
+      }, wait + (t ? 1200 : 0));
     };
     function run() { reset(); running = true; show(0); }
-    replay.addEventListener('click', run);
     if (hasIO) {
       const heroIO = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting && !running) run();
@@ -622,11 +627,13 @@ footer .wrap{justify-content:center;text-align:center}
     } else run();
   }
 
-  /* ---------- Section animations: play once when in view ---------- */
+  /* ---------- Section animations: loop while in view ---------- */
   const widgets = [].slice.call(document.querySelectorAll('.w'));
-  const count = (el, to, ms) => {
-    const t0 = performance.now();
+  const HOLD = 5000, GAP = 900;
+  const count = (w, el, to, ms) => {
+    const g = w._gen, t0 = performance.now();
     const tick = now => {
+      if (w._gen !== g) return;
       const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(to * e).toLocaleString('en-US');
       if (k < 1) requestAnimationFrame(tick);
@@ -638,23 +645,30 @@ footer .wrap{justify-content:center;text-align:center}
     w.querySelectorAll('[data-off]').forEach(e => e.classList.toggle('off', +e.dataset.off <= k));
     w.querySelectorAll('[data-count]').forEach(e => {
       const to = +e.dataset.count, at = +(e.dataset.countAt || 1);
-      if (k === at && animate) count(e, to, 1300);
+      if (k === at && animate) count(w, e, to, 1300);
       else if (k < at) e.textContent = '0';
       else if (!animate) e.textContent = to.toLocaleString('en-US');
     });
   };
-  const finish = w => { const n = (w.dataset.times || '').split(',').length; setStep(w, n, false); w.classList.add('played'); };
-  const play = w => {
-    const times = (w.dataset.times || '').split(',').map(Number);
+  const timesOf = w => (w.dataset.times || '').split(',').map(Number);
+  const finish = w => { setStep(w, timesOf(w).length, false); w.classList.add('played'); };
+  const stop = w => { (w._t || []).forEach(clearTimeout); w._t = []; w._gen = (w._gen || 0) + 1; };
+  const loop = w => {
+    stop(w);
+    const times = timesOf(w), end = times[times.length - 1] + HOLD;
     w.classList.add('played');
-    times.forEach((t, i) => setTimeout(() => setStep(w, i + 1, true), t));
+    times.forEach((t, i) => w._t.push(setTimeout(() => setStep(w, i + 1, true), t)));
+    w._t.push(setTimeout(() => { setStep(w, 0, false); w.classList.remove('played'); }, end));
+    w._t.push(setTimeout(() => loop(w), end + GAP));
   };
   if (reduce || !hasIO) {
     widgets.forEach(finish);
   } else {
     widgets.forEach(w => setStep(w, 0, false));
     const secIO = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { secIO.unobserve(e.target); play(e.target); }
+      const w = e.target;
+      if (e.isIntersecting && !w._on) { w._on = true; loop(w); }
+      else if (!e.isIntersecting && w._on) { w._on = false; stop(w); setStep(w, 0, false); w.classList.remove('played'); }
     }), {threshold: .35, rootMargin: '0px 0px -8% 0px'});
     widgets.forEach(w => secIO.observe(w));
   }
